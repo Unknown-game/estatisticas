@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisador de Planilhas</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-chart-bar"></i> Analisador de Planilhas</h1>
+        <p>Faça upload da sua planilha e obtenha insights estatísticos detalhados de forma simples e rápida</p>
+    </header>
+
+    <div class="steps">
+        <div class="step active" id="step-upload">
+            <i class="fas fa-upload"></i> Upload
+        </div>
+        <div class="step" id="step-metricas">
+            <i class="fas fa-calculator"></i> Métricas
+        </div>
+        <div class="step" id="step-resultados">
+            <i class="fas fa-chart-line"></i> Resultados
+        </div>
+    </div>
+
+    <main>
+        <!-- Seção de Upload -->
+        <section id="upload-section" class="step-section active">
+            <h2><i class="fas fa-file-upload"></i> Envie sua planilha</h2>
+            <div class="upload-area" id="uploadArea">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <p>Arraste e solte ou clique para selecionar um arquivo</p>
+                <p class="small">Suporte para arquivos XLSX e CSV</p>
+                <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" style="display: none;">
+                <div class="file-info" id="fileInfo"></div>
+            </div>
+            <div style="text-align:center; margin-top: 15px;">
+                <button class="confirm-btn" id="confirmUploadBtn" disabled>
+                    <i class="fas fa-check"></i> Confirmar Upload
+                </button>
+            </div>
+        </section>
+
+        <!-- Seção de Métricas -->
+        <section id="metricas-section" class="step-section">
+            <button class="back-btn" id="back-to-upload"><i class="fas fa-arrow-left"></i> Voltar</button>
+            <h2><i class="fas fa-sliders-h"></i> Selecione as métricas</h2>
+            <p>Escolha quais estatísticas calcular para cada coluna numérica</p>
+            <div id="metricas-container"></div>
+            <div class="metricas-actions">
+                <button id="selectAll"><i class="fas fa-check-square"></i> Selecionar Todas</button>
+                <button id="clearAll"><i class="fas fa-times-circle"></i> Limpar</button>
+                <button id="calculateMetrics"><i class="fas fa-calculator"></i> Calcular</button>
+            </div>
+        </section>
+
+        <!-- Seção de Resultados -->
+        <section id="resultados-section" class="step-section">
+            <button class="back-btn" id="back-to-metricas"><i class="fas fa-arrow-left"></i> Voltar</button>
+            <div id="resultados-container"></div>
+            <button id="showTableBtn"><i class="fas fa-table"></i> Mostrar Tabela Completa</button>
+            <div id="tabela-container" style="display:none; margin-top:20px;">
+                <table id="dadosTabela" class="display" style="width:100%">
+                    <thead id="tabela-head"></thead>
+                    <tbody id="tabela-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+
+    <script>
+        document.getElementById("uploadArea").addEventListener("click", () => {
+            document.getElementById("fileInput").click();
+        });
+    </script>
+    
+    <footer class="forum-footer">
+        <div class="footer-bottom">
+            <p>Criado por Jonh e Sophia</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,389 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f5f7fa;
+    color: #333;
+    padding: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    color: #4361ee;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 1rem;
+    color: #6c757d;
+}
+
+.steps {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+    gap: 5px;
+}
+
+.step {
+    padding: 10px 20px;
+    border-radius: 20px;
+    background-color: #e9ecef;
+    color: #6c757d;
+    font-weight: 600;
+    transition: all 0.3s;
+    font-size: 0.9rem;
+}
+
+.step.active {
+    background-color: #4361ee;
+    color: white;
+}
+
+.step-section {
+    display: none;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.step-section.active {
+    display: block;
+}
+
+.upload-area {
+    border: 2px dashed #adb5bd;
+    border-radius: 10px;
+    padding: 30px;
+    text-align: center;
+    margin: 20px 0;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.upload-area:hover {
+    border-color: #4361ee;
+}
+
+.upload-area i {
+    font-size: 2.5rem;
+    color: #4361ee;
+    margin-bottom: 15px;
+}
+
+.upload-area p {
+    margin-bottom: 5px;
+    color: #555;
+}
+
+.small {
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+.file-info {
+    margin: 15px 0;
+    padding: 10px;
+    background-color: #f8f9fa;
+    border-radius: 6px;
+    display: none;
+    align-items: center;
+    gap: 10px;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #4361ee;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+}
+
+button:hover {
+    background-color: #3a56d4;
+}
+
+.confirm-btn {
+    background-color: #4caf50;
+    width: 100%;
+    max-width: 200px;
+    margin-top: 10px;
+}
+
+.confirm-btn:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+.back-btn {
+    background-color: #e9ecef;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+/* Seção de Métricas */
+#metricas-section h2 {
+    color: #4361ee;
+    margin-bottom: 10px;
+}
+
+#metricas-section > p {
+    color: #6c757d;
+    margin-bottom: 20px;
+}
+
+.metric-card {
+    background: white;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #e0e0e0;
+}
+
+.metric-card h3 {
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.exemplos {
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-bottom: 12px;
+    font-style: italic;
+}
+
+.metric-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.metric-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.metric-option input[type="checkbox"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #adb5bd;
+    border-radius: 4px;
+    outline: none;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s;
+}
+
+.metric-option input[type="checkbox"]:checked {
+    background-color: #4361ee;
+    border-color: #4361ee;
+}
+
+.metric-option input[type="checkbox"]:checked::after {
+    content: "✓";
+    position: absolute;
+    color: white;
+    font-size: 12px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.metricas-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.metricas-actions button {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Seção de Resultados */
+#resultados-container {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+#resultados-container h2 {
+    color: #4361ee;
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#resultados-container h2 i {
+    font-size: 1.2rem;
+}
+
+.resumo {
+    color: #6c757d;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+.resultado-coluna {
+    margin-bottom: 25px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 20px;
+}
+
+.resultado-coluna:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.resultado-coluna h3 {
+    font-size: 1.1rem;
+    color: #333;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.metricas-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 12px;
+}
+
+.metrica-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    background-color: #f8f9fa;
+    border-radius: 6px;
+}
+
+.metrica-nome {
+    font-weight: 500;
+    color: #555;
+}
+
+.metrica-valor {
+    font-weight: 600;
+    color: #4361ee;
+}
+
+.sem-dados {
+    color: #6c757d;
+    font-style: italic;
+    padding: 10px;
+}
+
+/* Tabela de dados */
+#tabela-container {
+    margin-top: 20px;
+    overflow-x: auto;
+}
+
+/* Footer */
+.forum-footer {
+    background-color: #ffffff00;
+    color: #d7dadc;
+    font-family: Arial, sans-serif;
+    padding: 20px 0 0 0;
+    border-top: 1px solid #ffffff;
+    margin-top: 30px;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 15px 0;
+    background-color: #0b73ea;
+    border-top: 1px solid #34353600;
+    border-radius: 0 0 8px 8px;
+}
+
+.footer-bottom p {
+    margin: 0;
+    font-size: 14px;
+    color: white;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    body {
+        padding: 20px;
+    }
+    
+    .steps {
+        flex-direction: column;
+    }
+    
+    .step {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .metric-options {
+        gap: 10px;
+    }
+    
+    .metricas-lista {
+        grid-template-columns: 1fr;
+    }
+    
+    .metricas-actions {
+        flex-direction: column;
+    }
+    
+    .metricas-actions button {
+        width: 100%;
+    }
+    
+    .upload-area {
+        padding: 20px 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .step {
+        padding: 8px 10px;
+        font-size: 0.8rem;
+    }
+    
+    .step-section {
+        padding: 15px;
+    }
+    
+    .metric-option {
+        width: calc(50% - 5px);
+    }
+}
